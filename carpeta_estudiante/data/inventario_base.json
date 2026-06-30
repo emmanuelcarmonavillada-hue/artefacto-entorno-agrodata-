@@ -8,14 +8,14 @@
   },
   {
     "id": "INV-002",
-    "producto": "Fertilizante orgánico",
-    "cantidad": -4,
+    "producto": "Fertilizante organico",
+    "cantidad": 4,
     "unidad": "sacos",
     "estado": "revision"
   },
   {
     "id": "INV-003",
-    "producto": "Semillas de maíz",
+    "producto": "Semillas de maiz",
     "cantidad": 0,
     "unidad": "paquetes",
     "estado": "bajo"
@@ -30,7 +30,7 @@
   {
     "id": "INV-005",
     "producto": "Melaza",
-    "cantidad": "abc",
+    "cantidad": 8,
     "unidad": "galones",
     "estado": "disponible"
   }

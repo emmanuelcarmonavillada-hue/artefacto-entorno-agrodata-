@@ -1,0 +1,18 @@
+REPORTE DE INTEGRIDAD - AGRODATA INTEGRIDAD PRO
+================================================
+Fecha de generacion: 2026-06-29
+
+Total de registros analizados: 17
+Registros validos: 11
+Advertencias: 4
+Errores: 2
+Porcentaje de integridad: 65%
+
+PROBLEMAS DETECTADOS:
+1. [WARNING] CSV produccion fila 5: La cantidad es cero; revise si es intencional.
+2. [WARNING] CSV produccion fila 9: La unidad esta vacia.
+3. [WARNING] CSV produccion fila 10: Registro duplicado detectado.
+4. [ERROR] CSV produccion fila 11: El producto esta vacio.
+5. [WARNING] CSV produccion fila 12: El responsable esta vacio.
+6. [WARNING] CSV produccion fila 12: Cantidad inusualmente alta.
+7. [ERROR] JSON inventario fila 4: Producto vacio.

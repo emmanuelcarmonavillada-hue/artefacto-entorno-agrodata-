@@ -39,18 +39,40 @@ const Reports = (() => {
   }
 
   function exportPdf(report) {
-    // TODO-ARTEFACTO-03:
-    // Completa la exportación PDF usando jsPDF.
-    // Pista:
-    // const { jsPDF } = window.jspdf;
-    // const doc = new jsPDF();
-    // doc.text('Reporte de integridad', 14, 20);
-    // doc.save('reporte_integridad.pdf');
-    Swal.fire({
-      icon: 'warning',
-      title: 'PDF pendiente',
-      text: 'Debes completar la función exportPdf en js/reports.js.'
+    // Genera un PDF simple con el resumen y el detalle del reporte.
+    const { jsPDF } = window.jspdf || {};
+
+    if (!jsPDF) {
+      Swal.fire({
+        icon: 'error',
+        title: 'jsPDF no disponible',
+        text: 'No se encontró la librería necesaria para generar el PDF.'
+      });
+      return;
+    }
+
+    const doc = new jsPDF();
+    const margin = 14;
+    const pageWidth = doc.internal.pageSize.getWidth();
+    const pageHeight = doc.internal.pageSize.getHeight();
+    const maxWidth = pageWidth - (margin * 2);
+    const lines = doc.splitTextToSize(buildPlainTextReport(report), maxWidth);
+
+    doc.setFontSize(14);
+    doc.text('Reporte de integridad', margin, 16);
+    doc.setFontSize(10);
+
+    let y = 24;
+    lines.forEach(line => {
+      if (y > pageHeight - 12) {
+        doc.addPage();
+        y = 16;
+      }
+      doc.text(line, margin, y);
+      y += 5;
     });
+
+    doc.save('reporte_integridad.pdf');
   }
 
   return { buildPlainTextReport, exportTxt, exportJson, exportPdf };
